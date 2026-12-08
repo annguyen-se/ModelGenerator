@@ -471,7 +471,10 @@ Tính năng tự động:
 `);
 }
 
-function main() {
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const randomDelay = (minMs, maxMs) => Math.floor(Math.random() * (maxMs - minMs + 1)) + minMs;
+
+async function main() {
   const { inputPath, outputDir, mode, timestamps } = parseArgs(process.argv);
 
   if (!inputPath) {
@@ -511,6 +514,7 @@ function main() {
 
   const context = { oidToModel: buildOidIndex(entities) };
   for (const { name, data } of entities) {
+    await sleep(randomDelay(5000, 10000));
     const result = processEntity(name, data, outputDir, mode, timestamps, context);
     if (result) generated.push(result);
   }

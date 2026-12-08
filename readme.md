@@ -15,7 +15,7 @@ npm install
 ## Cách dùng (CLI)
 
 ```bash
-node generate-mongoose-model.js <input.json | input-folder> [outputDir] [flags]
+node server.js <input.json | input-folder> [outputDir] [flags]
 ```
 
 ### Flags
@@ -29,19 +29,19 @@ node generate-mongoose-model.js <input.json | input-folder> [outputDir] [flags]
 Xử lý nguyên thư mục (khuyến nghị — `ref` được resolve chính xác):
 
 ```bash
-node generate-mongoose-model.js .\inputs\ .\models\
+node server.js .\inputs\ .\models\
 ```
 
 Bật timestamps:
 
 ```bash
-node generate-mongoose-model.js .\inputs\ .\models\ --timestamps
+node server.js .\inputs\ .\models\ --timestamps
 ```
 
 Output ESM:
 
 ```bash
-node generate-mongoose-model.js .\inputs\ .\models\ --esm --timestamps
+node server.js .\inputs\ .\models\ --esm --timestamps
 ```
 
 ## Tính năng nổi bật
